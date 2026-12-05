@@ -41,25 +41,25 @@ for tok in string.gmatch(line, "[^ %[%]]+") do
   operators:append(calc_new_func())
 end
 
-local reachable = collect:new({[0] = true})
+local reachable = collect:new({})
+local frontier = collect:new({[0] = true})
 local p1 = nil
 for i = 1,9999 do
-  local new_reachable = collect:new({})
-  reachable:each(function(start_num, _)
+  local new_frontier = collect:new({})
+  frontier:each(function(start_num, _)
+    reachable:set(start_num, true)
     operators:each(function(_, op) 
       local result = op(start_num)
-      if result <= 9999 and not reachable:has(result) then
-        new_reachable:set(result, true)
+      if result <= 9999 and not reachable:has(result) and not frontier:has(result) then
+        new_frontier:set(result, true)
       end
     end)
   end)
-  if new_reachable:count() == 0 then
+  if new_frontier:count() == 0 then
     break
   end
-  new_reachable:each(function(key, val) 
-    reachable:set(key, val)
-  end)
-  if i == 3 then
+  frontier = new_frontier
+  if i == 4 then
     p1 = reachable:keys():sum()
   end
 end
