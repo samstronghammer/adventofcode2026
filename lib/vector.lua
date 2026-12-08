@@ -54,6 +54,14 @@ local vec = { --Method metatable for metamethods.
         solved.z = a.z / b.z
         return solved
     end,
+    __idiv = function(a,b) 
+        local solved = Vector(0,0,0)
+        if type(b) == "number" then b = Vector(b,b,b) end
+        solved.x = a.x // b.x
+        solved.y = a.y // b.y
+        solved.z = a.z // b.z
+        return solved
+    end,
     __mod = function(a,b) 
         local solved = Vector(0,0,0)
         if type(b) == "number" then b = Vector(b,b,b) end
