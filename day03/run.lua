@@ -1,17 +1,16 @@
 package.path = "../lib/?.lua;" .. package.path
 
-require("vector")
-local collect = require("collections")
+require("vec")
+require("set")
 
-local locations = collect:new()
+local locations = Set.empty(function(v) return v:tostring() end)
 local row = 0
 local col = 0
 for line in io.lines("./in.txt") do
   col = 0
   for c in line:gmatch "." do
     if c == "#" then
-      local vec = Vector(row, col)
-      locations:put(vec:toString(), vec)
+      locations:add(Vec.new(row, col))
     end
     col = col + 1
   end
@@ -20,21 +19,22 @@ end
 
 local squares = 0
 local squares2 = 0
-locations:each(function(key, value) 
-  locations:each(function(key2, value2) 
-    if value2.x < value.x or value2.y <= value.y then
-      return
-    end
-    local delta = value2 - value
-    local rotated = Vector(delta.y, -delta.x)
-    if locations:has((value + rotated):toString()) and locations:has((value2 + rotated):toString()) then
-      squares2 = squares2 + 1
-      if value2.x == value.x then
-        squares = squares + 1
+for value in locations:values() do
+  for value2 in locations:values() do
+    if value2[1] < value[1] or value2[2] <= value[2] then
+      -- skip these
+    else 
+      local delta = value2 - value
+      local rotated = Vec.new(delta[2], -delta[1])
+      if locations:has(value + rotated) and locations:has(value2 + rotated) then
+        squares2 = squares2 + 1
+        if value2[1] == value[1] then
+          squares = squares + 1
+        end
       end
     end
-  end)
-end)
+  end
+end
 
 print("Part 1:", squares)
 print("Part 2:", squares2)

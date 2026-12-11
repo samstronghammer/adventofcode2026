@@ -1,7 +1,7 @@
 package.path = "../lib/?.lua;" .. package.path
 
 local collect = require("collections")
-require("vector")
+require("vec")
 
 local edges = collect:new({})
 for line in io.lines("./in.txt") do
@@ -74,16 +74,15 @@ for row = 1,#location_map.table do
   local row_list = location_map:get(row)
   for col = 1,#row_list.table do
     local id = row_list:get(col)
-    id_to_vec:put(id, Vector(row, col))
+    id_to_vec:put(id, Vec.new(row, col))
   end
 end
 
 local middle_index = 1 + location_map:count() // 2
-print(location_map:get(middle_index):get(middle_index))
-print(id_to_vec:get(1):toString())
-print(id_to_vec:get(2):toString())
-print(id_to_vec:get(3):toString())
-print(id_to_vec:get(2026):toString())
+print("Part 1:", location_map:get(middle_index):get(middle_index))
+print(id_to_vec:get(1))
+print(id_to_vec:get(2))
+print(id_to_vec:get(3))
+print(id_to_vec:get(2026))
 
-print("Part 1:", "")
 print("Part 2:", "")

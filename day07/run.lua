@@ -1,7 +1,7 @@
 package.path = "../lib/?.lua;" .. package.path
 
 local collect = require("collections")
-require("vector")
+require("vec")
 
 -- local edges = collect:new({})
 local deltas = collect:new({})
@@ -11,7 +11,7 @@ for line in io.lines("./in.txt") do
   for num_str in string.gmatch(line, "[-+]?%d+") do nums:append(tonumber(num_str, 10)) end
   local num_vec = nil
   if #nums.table == 2 then
-    num_vec = Vector(nums:get(1), nums:get(2))
+    num_vec = Vec.new(nums:get(1), nums:get(2))
   end
   local ids = collect:new({})
   for id_str in string.gmatch(line, "[A-Z]+") do ids:append(id_str) end
@@ -118,7 +118,7 @@ print(relationships:get("SHOVEL"))
 
 
 
-print("Part 1:", Solve("SHOVEL"):toString())
+print("Part 1:", Solve("SHOVEL"))
 print("Part 2:", Solve("X"))
 -- print("hi")
 -- print(memo)
