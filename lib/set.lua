@@ -76,7 +76,7 @@ function Set:intersection(other)
 end
 
 function Set:difference(other)
-  local new_set = self:clone()
+  local new_set = Set.empty(self.key_function)
   for v in self:values() do
     if not other:has(v) then
       new_set:add(v)
@@ -109,6 +109,9 @@ end
 
 --- Creates a new set instance
 function Set.new(initial_values, key_function)
+  if key_function == nil then
+    key_function = function (a) return a end
+  end
   local t = {set_table = {}, key_function = key_function, size = 0}
   setmetatable(t, Set.mt)
   t:add_all(initial_values)
@@ -147,7 +150,7 @@ local test = function()
   expect_equal(s5.size, 1, "intersection failed")
   -- TODO more tests: tostring, keys, values, etc.
 
-  print("Test Passed")
+  print("Set Test Passed")
 end
 
 -- test()

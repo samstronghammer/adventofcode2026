@@ -76,14 +76,20 @@ function Vec:adj4()
   return {self:up(), self:left(), self:right(), self:down()}
 end
 
+function Vec:map(f)
+  local solved = {}
+  for i = 1,#self do
+    solved[i] = f(self[i], i)
+  end
+  return Vec.new(table.unpack(solved)) 
+end
+
 function join(v1, n_or_v2, f) 
   if type(n_or_v2) == "number" then return join(v1, Vec.init(n_or_v2, #v1), f) end
   if #v1 ~= #n_or_v2 then error("mismatched lengths: " .. v1:tostring() .. " and " .. n_or_v2:tostring()) end
-  local solved = {}
-  for i = 1,#v1 do
-    solved[i] = f(v1[i], n_or_v2[i])
-  end
-  return Vec.new(table.unpack(solved)) 
+  return v1:map(function(v_num, index) 
+    return f(v_num, n_or_v2[index])
+  end)
 end
 
 function Vec:tostring()
@@ -139,13 +145,8 @@ local test = function()
   expect_equal(v1 / v1, Vec.new(1, 1, 1), "/v")
   expect_equal(v1 // 2, Vec.new(2, 1, 1), "//n")
   expect_equal(v1 // v1, Vec.new(1, 1, 1), "//v")
-  for k, v in pairs(Vec.zeroes(2):adj4()) do
-    print(v)
-  end
-
   -- TODO more tests
-
-  print("Test Passed")
+  print("Vec Test Passed")
 end
 
 -- test()
