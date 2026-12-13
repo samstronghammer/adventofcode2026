@@ -4,7 +4,7 @@ Map = {}
 Map.mt = {
   __index = Map,
   __tostring = function (s) return s:tostring() end,
-  __len = Map.size,
+  __len = function (m) return m.size end,
   __pairs = function(t)
     return t:pairs(), t, nil
   end
@@ -48,18 +48,18 @@ end
 
 function Map:keys()
   local key_list = List.new()
-  for k, _ in pairs(self.map_table) do
+  for k, _ in pairs(self) do
     key_list:append(k)
   end
   return key_list
 end
 
 function Map:values()
-  local key_list = List.new()
-  for _, v in pairs(self.map_table) do
-    key_list:append(v)
+  local value_list = List.new()
+  for _, v in pairs(self) do
+    value_list:append(v)
   end
-  return key_list
+  return value_list 
 end
 
 function Map:pairs()
@@ -75,7 +75,11 @@ function Map:pairs()
 end
 
 function Map:clone()
-  return Map.new(self.map_table, self.key_function)
+  local new_map = Map.new(nil, self.key_function)
+  for k, v in pairs(self) do
+    new_map.add(k, v)
+  end
+  return new_map
 end
 
 function Map:union(other)
@@ -126,18 +130,14 @@ function Map:tostring()
   return s .. "}"
 end
 
-function Map:size()
-  return self.size
-end
-
 --- Creates a new map instance
 function Map.new(initial_values, key_function)
   if key_function == nil then
-    key_function = function (a) return a end
+    key_function = function (a) return tostring(a) end
   end
   local t = {map_table = {}, key_function = key_function, size = 0}
   setmetatable(t, Map.mt)
-  t:add_all(initial_values)
+  t:add_all(initial_values or {})
   return t 
 end
 

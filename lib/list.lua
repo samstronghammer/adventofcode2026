@@ -75,6 +75,19 @@ function List:map(fn)
   return mapped
 end
 
+-- fn(x, acc)
+function List:reduce(fn, initial_acc)
+  local acc = initial_acc
+  for v in self:iter() do
+    acc = fn(v, acc)
+  end
+  return acc 
+end
+
+function List:sum()
+  return self:reduce(function(x, acc) return x + acc end, 0)
+end
+
 function List:join(delimeter)
   return table.concat(self:map(function(v) return tostring(v) end), delimeter or ' ')
 end
