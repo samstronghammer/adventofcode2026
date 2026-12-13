@@ -1,8 +1,8 @@
 package.path = "../lib/?.lua;" .. package.path
 
-local collect = require("collections")
+require("list")
 
-local parts = collect:new()
+local parts = List.new()
 
 for line in io.lines("./in.txt") do
   for tok in string.gmatch(line, "%S+$") do
@@ -27,9 +27,9 @@ local solve = function(seed, start, length)
   return s
 end
 
-local input_seed = parts:get(1)
-local start_index = tonumber(parts:get(2), 10)
-local password_length = tonumber(parts:get(3), 10)
+local input_seed = parts[1]
+local start_index = tonumber(parts[2], 10)
+local password_length = tonumber(parts[3], 10)
 
 print("Part 1:", solve(input_seed, start_index, password_length))
 print("Part 2:", solve(input_seed, start_index + 100000000000000, password_length))
