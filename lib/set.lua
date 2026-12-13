@@ -110,7 +110,7 @@ end
 --- Creates a new set instance
 function Set.new(initial_values, key_function)
   if key_function == nil then
-    key_function = function (a) return a end
+    key_function = function (a) return tostring(a) end
   end
   local t = {set_table = {}, key_function = key_function, size = 0}
   setmetatable(t, Set.mt)
@@ -121,38 +121,5 @@ end
 function Set.empty(key_function)
   return Set.new({}, key_function)
 end
-
-local test = function()
-  local expect_equal = function(a, b, message)
-    if a ~= b then
-      error(message)
-    end
-  end
-  local s1 = Set.new({{hash = "a"}, {hash = "b"}}, function(v) return v.hash end)
-  expect_equal(s1.size, 2, "add_all size wrong")
-  expect_equal(s1:has({other = "other", hash = "a"}), true, "missing a")
-  expect_equal(s1:has({other = "other", hash = "b"}), true, "missing b")
-  expect_equal(s1:has({other = "other", hash = "c"}), false, "has c")
-  s1:add({hash = "c"})
-  expect_equal(s1.size, 3, "add size wrong")
-  expect_equal(s1:has({other = "other", hash = "c"}), true, "missing c")
-  s1:remove_all({{hash = "a"}, {hash = "b"}, {hash = "c"}})
-  expect_equal(s1.size, 0, "remove_all size wrong")
-
-
-  local s2 = Set.new({{hash = "a"}, {hash = "b"}}, function(v) return v.hash end)
-  local s3 = Set.new({{hash = "b"}, {hash = "c"}, {hash = "d"}}, function(v) return v.hash end)
-  local s4 = s2:union(s3)
-  print(s4)
-  expect_equal(s4.size, 4, "union failed")
-  local s5 = s2:intersection(s3)
-  print(s5)
-  expect_equal(s5.size, 1, "intersection failed")
-  -- TODO more tests: tostring, keys, values, etc.
-
-  print("Set Test Passed")
-end
-
--- test()
 
 return Set

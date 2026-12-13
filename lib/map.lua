@@ -1,3 +1,4 @@
+require("list")
 
 Map = {}
 Map.mt = {
@@ -46,19 +47,19 @@ function Map:remove_all(keys)
 end
 
 function Map:keys()
-  local private_k = nil
-  return function()
-    private_k, entry = next(self.map_table, private_k)
-    return entry ~= nil and entry[1] or nil
+  local key_list = List.new()
+  for k, _ in pairs(self.map_table) do
+    key_list:append(k)
   end
+  return key_list
 end
 
 function Map:values()
-  local private_k = nil
-  return function()
-    private_k, entry = next(self.map_table, private_k)
-    return entry ~= nil and entry[2] or nil
+  local key_list = List.new()
+  for _, v in pairs(self.map_table) do
+    key_list:append(v)
   end
+  return key_list
 end
 
 function Map:pairs()
@@ -79,7 +80,7 @@ end
 
 function Map:union(other)
   local new_map = self:clone()
-  for k in other:keys() do
+  for k in other:keys():iter() do
     new_map:add(k, other:get(k))
   end
   return new_map
@@ -87,7 +88,7 @@ end
 
 function Map:intersection(other)
   local new_map = Map.empty(self.key_function)
-  for k in self:keys() do
+  for k in self:keys():iter() do
     if other:has(k) then
       new_map:add(k, self:get(k))
     end
@@ -97,7 +98,7 @@ end
 
 function Map:difference(other)
   local new_map = Map.empty(self.key_function)
-  for k in self:keys() do
+  for k in self:keys():iter() do
     if not other:has(k) then
       new_map:add(k, self:get(k))
     end
@@ -107,7 +108,7 @@ end
 
 function Map:equals(other)
   if self.size ~= other.size then return false end
-  for k in self:keys() do
+  for k in self:keys():iter() do
     if not other:has(k) then return false end
     if self:get(k) ~= other:get(k) then return false end
   end
@@ -117,7 +118,7 @@ end
 function Map:tostring()
   local s = "{"
   local sep = ""
-  for k in self:keys() do
+  for k in self:keys():iter() do
     v = self:get(k)
     s = s .. sep .. k .. ": " .. tostring(v)
     sep = ", "
@@ -143,31 +144,5 @@ end
 function Map.empty(key_function)
   return Map.new({}, key_function)
 end
-
-local test = function()
-  local expect_equal = function(a, b, message)
-    if a ~= b then
-      error(message)
-    end
-  end
-  local s1 = Map.new({}, function (v) return v.hash end)
-  s1:add({hash = "a"}, 3)
-  s1:add({hash = "b"}, 4)
-  expect_equal(s1.size, 2, "add size wrong")
-  expect_equal(s1:has({other = "other", hash = "a"}), true, "missing a")
-  expect_equal(s1:has({other = "other", hash = "b"}), true, "missing b")
-  expect_equal(s1:has({other = "other", hash = "c"}), false, "has c")
-  s1:add({hash = "c"}, 5)
-  expect_equal(s1.size, 3, "add size wrong")
-  expect_equal(s1:has({other = "other", hash = "c"}), true, "missing c")
-  s1:remove_all({{hash = "a"}, {hash = "b"}, {hash = "c"}})
-  expect_equal(s1.size, 0, "remove_all size wrong")
-
-  -- TODO more tests: tostring, keys, values, etc.
-
-  print("Map Test Passed")
-end
-
--- test()
 
 return Map

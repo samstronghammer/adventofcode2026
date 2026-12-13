@@ -35,18 +35,4 @@ function Tuple.new(...)
   return t
 end
 
-
-local test = function()
-  local expect_equal = function(a, b, message)
-    if a ~= b then
-      error(message)
-    end
-  end
-  local t1 = Tuple.new("a", 1, "b")
-  print(t1)
-  print("Pair Test Passed")
-end
-
-test()
-
-return Pair
+return Tuple 

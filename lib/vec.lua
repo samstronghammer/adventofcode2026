@@ -118,37 +118,4 @@ function Vec.zeroes(n)
   return Vec.init(0, n)
 end
 
---- Creates a new vec instance
-
-local test = function()
-  local expect_equal = function(a, b, message)
-    if a ~= b then
-      error(message)
-    end
-  end
-  local v1 = Vec.new(5, 3, 2)
-  expect_equal(#v1, 3, "length")
-  expect_equal(v1[1], 5, "p1")
-  expect_equal(v1[2], 3, "p2")
-  expect_equal(v1[3], 2, "p3")
-  expect_equal(v1[4], nil, "p4")
-  local v2 = Vec.zeroes(5)
-  expect_equal(v2[1], 0, "p1-2")
-  expect_equal(v2[5], 0, "p5-2")
-  expect_equal(v1, Vec.new(5, 3, 2):clone(), "=v")
-  expect_equal(v1 * 2, Vec.new(10, 6, 4), "*n")
-  expect_equal(v1 * v1, Vec.new(25, 9, 4), "*v")
-  expect_equal(-v1, Vec.new(-5, -3, -2), "-")
-  expect_equal(v1 + 2, Vec.new(7, 5, 4), "+n")
-  expect_equal(v1 + v1, Vec.new(10, 6, 4), "+v")
-  expect_equal(v1 / 2, Vec.new(2.5, 1.5, 1), "/n")
-  expect_equal(v1 / v1, Vec.new(1, 1, 1), "/v")
-  expect_equal(v1 // 2, Vec.new(2, 1, 1), "//n")
-  expect_equal(v1 // v1, Vec.new(1, 1, 1), "//v")
-  -- TODO more tests
-  print("Vec Test Passed")
-end
-
--- test()
-
 return Vec

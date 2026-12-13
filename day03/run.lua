@@ -3,7 +3,7 @@ package.path = "../lib/?.lua;" .. package.path
 require("vec")
 require("set")
 
-local locations = Set.empty(function(v) return v:tostring() end)
+local locations = Set.empty()
 local row = 0
 local col = 0
 for line in io.lines("./in.txt") do
