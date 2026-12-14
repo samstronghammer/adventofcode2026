@@ -1,5 +1,9 @@
 package.path = "../lib/?.lua;" .. package.path
 
+-- Future work idea-- tree walk the equations to find all the variables that are needed to solve
+-- the "X" and "SHOVEL", then toss out all equations that don't touch those variables. 
+-- Could be helpful, depending on the puzzle construction.
+
 require("vec")
 require("map")
 require("set")
