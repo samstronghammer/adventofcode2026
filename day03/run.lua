@@ -23,7 +23,7 @@ for value in locations:values() do
   for value2 in locations:values() do
     if value2[1] < value[1] or value2[2] <= value[2] then
       -- skip these
-    else 
+    else
       local delta = value2 - value
       local rotated = Vec.new(delta[2], -delta[1])
       if locations:has(value + rotated) and locations:has(value2 + rotated) then

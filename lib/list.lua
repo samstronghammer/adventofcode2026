@@ -2,13 +2,13 @@
 List = {}
 
 List.mt = {
-  __index = function (table, key) 
+  __index = function (table, key)
     if type(key) == "number" then
       return table._values[key]
     end
     return List[key]
   end,
-  __newindex = function (table, key, value) 
+  __newindex = function (table, key, value)
     if type(key) == "number" then
       table._values[key] = value
       return
@@ -25,6 +25,7 @@ List.mt = {
     return true
   end,
   __concat = function(a, b) return a:concat(b) end,
+  __pairs = function(t) return t:pairs() end,
   -- Add metamethod overrides here
 }
 
@@ -40,6 +41,14 @@ function List:size()
   return #self._values
 end
 
+function List:pairs()
+  local k, v = nil, nil
+  return function()
+    k, v = next(self._values, k)
+    return k, v
+  end
+end
+
 function List:sort(fn)
   table.sort(self._values, fn)
 end
@@ -52,7 +61,7 @@ function List:remove_at(index)
   return table.remove(self._values, index)
 end
 
-function List:iter() 
+function List:iter()
   local k, v = nil, nil
   return function()
     k, v = next(self._values, k)
@@ -62,9 +71,10 @@ end
 
 function List:concat(other)
   local ret = self:clone()
-  for val in other:values() do
+  for val in other:iter() do
     ret:append(val)
   end
+  return ret
 end
 
 function List:map(fn)
@@ -75,13 +85,23 @@ function List:map(fn)
   return mapped
 end
 
+function List:filter(fn)
+  local filtered = List.new()
+  for i = 1,#self do
+    if fn(self[i]) then
+      filtered:append(self[i])
+    end
+  end
+  return filtered
+end
+
 -- fn(x, acc)
 function List:reduce(fn, initial_acc)
   local acc = initial_acc
   for v in self:iter() do
     acc = fn(v, acc)
   end
-  return acc 
+  return acc
 end
 
 function List:sum()
@@ -98,4 +118,4 @@ function List.new(...)
   return t
 end
 
-return List 
+return List

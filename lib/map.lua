@@ -12,7 +12,7 @@ Map.mt = {
 }
 
 function Map:has(key)
-  return self.map_table[self.key_function(key)] ~= nil 
+  return self.map_table[self.key_function(key)] ~= nil
 end
 
 function Map:get(key)
@@ -24,7 +24,7 @@ function Map:add(key, value)
   if not self:has(key) then
     self.size = self.size + 1
   end
-  self.map_table[self.key_function(key)] = {key, value} 
+  self.map_table[self.key_function(key)] = {key, value}
 end
 
 function Map:add_all(values)
@@ -35,7 +35,7 @@ end
 
 function Map:remove(key)
   if self:has(key) then
-    self.map_table[self.key_function(key)] = nil 
+    self.map_table[self.key_function(key)] = nil
     self.size = self.size - 1
   end
 end
@@ -59,7 +59,7 @@ function Map:values()
   for _, v in pairs(self) do
     value_list:append(v)
   end
-  return value_list 
+  return value_list
 end
 
 function Map:pairs()
@@ -69,7 +69,7 @@ function Map:pairs()
     if entry == nil then
       return nil, nil
     else
-      return entry[1], entry[2] 
+      return entry[1], entry[2]
     end
   end
 end
@@ -77,7 +77,7 @@ end
 function Map:clone()
   local new_map = Map.new(nil, self.key_function)
   for k, v in pairs(self) do
-    new_map.add(k, v)
+    new_map:add(k, v)
   end
   return new_map
 end
@@ -138,7 +138,7 @@ function Map.new(initial_values, key_function)
   local t = {map_table = {}, key_function = key_function, size = 0}
   setmetatable(t, Map.mt)
   t:add_all(initial_values or {})
-  return t 
+  return t
 end
 
 function Map.empty(key_function)

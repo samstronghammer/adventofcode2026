@@ -8,7 +8,7 @@ Set.mt = {
 }
 
 function Set:has(value)
-  return self.set_table[self.key_function(value)] ~= nil 
+  return self.set_table[self.key_function(value)] ~= nil
 end
 
 function Set:add(value)
@@ -26,7 +26,7 @@ end
 
 function Set:remove(value)
   if self:has(value) then
-    self.set_table[self.key_function(value)] = nil 
+    self.set_table[self.key_function(value)] = nil
     self.size = self.size - 1
   end
 end
@@ -111,7 +111,7 @@ function Set.new(initial_values, key_function)
   local t = {set_table = {}, key_function = key_function, size = 0}
   setmetatable(t, Set.mt)
   t:add_all(initial_values or {})
-  return t 
+  return t
 end
 
 function Set.empty(key_function)

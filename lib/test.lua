@@ -61,6 +61,8 @@ local test_set = function()
   expect_equal(s4.size, 4, "union failed")
   local s5 = s2:intersection(s3)
   expect_equal(s5.size, 1, "intersection failed")
+  local s6 = Set.new(List.new("a", 2, 3))
+  expect_equal(#s6, 3, "from list")
 end
 
 local test_tuple = function()

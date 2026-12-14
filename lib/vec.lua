@@ -1,4 +1,6 @@
 
+require("list")
+
 Vec = {}
 
 Vec.mt = {
@@ -13,25 +15,25 @@ Vec.mt = {
   __unm = function(a)
     return a * -1
   end,
-  __add = function(v1, v2) 
+  __add = function(v1, v2)
     return join(v1, v2, function(a, b) return a + b end)
   end,
-  __sub = function(v1, v2) 
+  __sub = function(v1, v2)
     return join(v1, v2, function(a, b) return a - b end)
   end,
-  __mul = function(v1, v2) 
+  __mul = function(v1, v2)
     return join(v1, v2, function(a, b) return a * b end)
   end,
-  __div = function(v1, v2) 
+  __div = function(v1, v2)
     return join(v1, v2, function(a, b) return a / b end)
   end,
-  __idiv = function(v1, v2) 
+  __idiv = function(v1, v2)
     return join(v1, v2, function(a, b) return a // b end)
   end,
-  __mod = function(v1, v2) 
+  __mod = function(v1, v2)
     return join(v1, v2, function(a, b) return a % b end)
   end,
-  __pow = function(v1, v2) 
+  __pow = function(v1, v2)
     return join(v1, v2, function(a, b) return a ^ b end)
   end,
   __eq = function(v1, v2)
@@ -48,7 +50,7 @@ Vec.MODE = "RC"
 function Vec.new(...)
   local v = {magnitudes = {...}, mode = Vec.MODE}
   setmetatable(v, Vec.mt)
-  return v 
+  return v
 end
 
 Vec.RC = {}
@@ -81,13 +83,13 @@ function Vec:map(f)
   for i = 1,#self do
     solved[i] = f(self[i], i)
   end
-  return Vec.new(table.unpack(solved)) 
+  return Vec.new(table.unpack(solved))
 end
 
-function join(v1, n_or_v2, f) 
+function join(v1, n_or_v2, f)
   if type(n_or_v2) == "number" then return join(v1, Vec.init(n_or_v2, #v1), f) end
   if #v1 ~= #n_or_v2 then error("mismatched lengths: " .. v1:tostring() .. " and " .. n_or_v2:tostring()) end
-  return v1:map(function(v_num, index) 
+  return v1:map(function(v_num, index)
     return f(v_num, n_or_v2[index])
   end)
 end
@@ -100,6 +102,10 @@ function Vec:tostring()
     sep = ", "
   end
   return s .. ")"
+end
+
+function Vec:tolist()
+  return List.new(table.unpack(self.magnitudes))
 end
 
 function Vec:size()
