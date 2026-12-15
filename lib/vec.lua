@@ -58,12 +58,14 @@ Vec.RC.UP = Vec.new(-1, 0)
 Vec.RC.DOWN = Vec.new(1, 0)
 Vec.RC.LEFT = Vec.new(0, -1)
 Vec.RC.RIGHT = Vec.new(0, 1)
+Vec.RC.ADJ4 = List.new(Vec.RC.UP, Vec.RC.LEFT, Vec.RC.RIGHT, Vec.RC.DOWN)
 
 Vec.XY = {}
 Vec.XY.UP = Vec.new(0, 1)
 Vec.XY.DOWN = Vec.new(0, -1)
 Vec.XY.LEFT = Vec.new(-1, 0)
 Vec.XY.RIGHT = Vec.new(1, 0)
+Vec.XY.ADJ4 = List.new(Vec.XY.UP, Vec.XY.LEFT, Vec.XY.RIGHT, Vec.XY.DOWN)
 
 function Vec:clone()
   return Vec.new(table.unpack(self.magnitudes))
@@ -75,7 +77,7 @@ function Vec:right() return self + Vec[self.mode]["RIGHT"] end
 function Vec:down() return self + Vec[self.mode]["DOWN"] end
 
 function Vec:adj4()
-  return {self:up(), self:left(), self:right(), self:down()}
+  return Vec[self.mode].ADJ4:map(function(dir) return self + dir end)
 end
 
 function Vec:map(f)

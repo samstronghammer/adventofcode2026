@@ -124,7 +124,7 @@ function Map:tostring()
   local sep = ""
   for k in self:keys():iter() do
     v = self:get(k)
-    s = s .. sep .. k .. ": " .. tostring(v)
+    s = s .. sep .. tostring(k) .. ": " .. tostring(v)
     sep = ", "
   end
   return s .. "}"
@@ -132,10 +132,7 @@ end
 
 --- Creates a new map instance
 function Map.new(initial_values, key_function)
-  if key_function == nil then
-    key_function = function (a) return tostring(a) end
-  end
-  local t = {map_table = {}, key_function = key_function, size = 0}
+  local t = {map_table = {}, key_function = key_function or function (a) return tostring(a) end, size = 0}
   setmetatable(t, Map.mt)
   t:add_all(initial_values or {})
   return t

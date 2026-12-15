@@ -49,6 +49,15 @@ function List:pairs()
   end
 end
 
+function List:has(other_v)
+  for v in self:iter() do
+    if v == other_v then
+      return true
+    end
+  end
+  return false
+end
+
 function List:sort(fn)
   table.sort(self._values, fn)
 end
@@ -110,6 +119,14 @@ end
 
 function List:join(delimeter)
   return table.concat(self:map(function(v) return tostring(v) end), delimeter or ' ')
+end
+
+function List:reverse()
+  local reversed = List.new()
+  for i = #self,1,-1 do
+    reversed:append(self[i])
+  end
+  return reversed
 end
 
 function List.new(...)
