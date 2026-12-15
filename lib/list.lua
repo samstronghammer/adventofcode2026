@@ -58,6 +58,15 @@ function List:has(other_v)
   return false
 end
 
+function List:all(fn)
+  for v in self:iter() do
+    if not fn(v) then
+      return false
+    end
+  end
+  return true
+end
+
 function List:sort(fn)
   table.sort(self._values, fn)
 end
